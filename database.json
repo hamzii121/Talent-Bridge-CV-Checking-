@@ -1,0 +1,198 @@
+{
+  "users": {
+    "4c4ffb7f-f3ed-4025-b7c3-d034c54ad370": {
+      "id": "4c4ffb7f-f3ed-4025-b7c3-d034c54ad370",
+      "name": "Hamzii",
+      "email": "hamzii@gmail.com",
+      "password": "scrypt:32768:8:1$ydV9Lfj3IpOH616U$54677e76e9aa3f7c703c2b765e2ab7a1514a2c764967638e24003627de14ccdf2e41b7da5f624e29ba4bb8ccc6e998ec74a4ebd8e4707959607648951719f08a",
+      "role": "user",
+      "resume": "resume_4c4ffb7f-f3ed-4025-b7c3-d034c54ad370.pdf",
+      "resume_filename": "Resume-Sample-1-Software-Engineer.pdf",
+      "skills": [
+        "Web Developer"
+      ],
+      "created_at": "2026-04-21T14:46:34.638842"
+    },
+    "cd29539b-5bc5-4d71-9eff-35f3a009b68b": {
+      "id": "cd29539b-5bc5-4d71-9eff-35f3a009b68b",
+      "name": "qazi",
+      "email": "qazi@gmai.com",
+      "password": "scrypt:32768:8:1$05VDAwgnORnQ5z9D$13670067b0e067199c2d06f400635e87343647e7b66d3f21bc0b7840363f3c8db5851b36b1d530fc3457bf2dd52e21235e933a173a9e5f5cd988552f9758403a",
+      "role": "user",
+      "resume": "resume_cd29539b-5bc5-4d71-9eff-35f3a009b68b.pdf",
+      "resume_filename": "Kalpesh_Prithyani_-_resume.pdf",
+      "skills": [
+        "UI/UX Designer"
+      ],
+      "created_at": "2026-04-27T10:19:37.860081"
+    },
+    "b30776b0-6649-45b3-8037-47a297c81e7f": {
+      "id": "b30776b0-6649-45b3-8037-47a297c81e7f",
+      "name": "ahad",
+      "email": "ahad@gmai.com",
+      "password": "scrypt:32768:8:1$Y8EF8iHRcpY7CrXJ$3cd3b0816eba1b730e8bac1b70852a416cc20bd9e2ca3fb53aeaeb5bfd8b39a29d32097ebd4e0c16843c14c407cb537afbe5b7f12d2755f3ef84d2f84f3a6d23",
+      "role": "user",
+      "resume": "resume_b30776b0-6649-45b3-8037-47a297c81e7f.pdf",
+      "resume_filename": "sample_resume_information_systems.pdf",
+      "skills": [
+        "UI/UX Designer",
+        "Database Administrator"
+      ],
+      "created_at": "2026-04-27T10:21:26.874267"
+    }
+  },
+  "software_houses": {
+    "56bb60b6-f9ae-4d98-a47f-db50cf1a521b": {
+      "id": "56bb60b6-f9ae-4d98-a47f-db50cf1a521b",
+      "name": "Ding Dong",
+      "email": "dingdong@gmail.com",
+      "password": "scrypt:32768:8:1$X893YbYVeLcqcY1S$99ae846a8d3e33ba8ff1a47f7ba4e7141c8f12b166f5283ae2ae773ee5dd39ab754c91f3d32ce8534efb201c6ca6a2ad4fde7ba0dcee3df0a4ef8e49a1952a05",
+      "role": "software_house",
+      "description": "",
+      "employees": "",
+      "founded": "",
+      "expertise": [],
+      "location": "",
+      "contact": "",
+      "website": "",
+      "logo": null,
+      "jobs": [
+        {
+          "id": "8d08776e-3ad6-485f-98bc-81bb25421f64",
+          "title": "Web Developer",
+          "description": "Full Stack Developer ",
+          "requirements": "Professional",
+          "type": "Full-time",
+          "posted_at": "2026-04-21T14:45:35.493628"
+        }
+      ],
+      "created_at": "2026-04-21T14:41:10.749634"
+    },
+    "0f45d6aa-d226-4109-939f-1a5793381972": {
+      "id": "0f45d6aa-d226-4109-939f-1a5793381972",
+      "name": "shaher house",
+      "email": "shaheer@gmai.com",
+      "password": "scrypt:32768:8:1$qX6zTHgL2r6FYLUk$f4ea1268664e6234b8058bf78c402d64768efe9492a7e595c88df2e51ae3200dfe5adb7540aa93c27fd9a579c9ef7bd4d583a322425a83893218675afadf28f3",
+      "role": "software_house",
+      "description": "",
+      "employees": "",
+      "founded": "",
+      "expertise": [
+        "UI/UX Design"
+      ],
+      "location": "",
+      "contact": "",
+      "website": "",
+      "logo": null,
+      "jobs": [
+        {
+          "id": "47043302-3fc5-4726-9928-4b04b293ec0a",
+          "title": "UI/UX Designer",
+          "description": "",
+          "requirements": "",
+          "type": "Full-time",
+          "posted_at": "2026-04-27T10:29:47.574840"
+        }
+      ],
+      "created_at": "2026-04-27T10:26:41.853549"
+    }
+  },
+  "applications": {
+    "587198a2-5fc7-440c-89fd-05b6c8b1517d": {
+      "id": "587198a2-5fc7-440c-89fd-05b6c8b1517d",
+      "app_key": "4c4ffb7f-f3ed-4025-b7c3-d034c54ad370_56bb60b6-f9ae-4d98-a47f-db50cf1a521b_Web Developer",
+      "user_id": "4c4ffb7f-f3ed-4025-b7c3-d034c54ad370",
+      "user_name": "Hamzii",
+      "sh_id": "56bb60b6-f9ae-4d98-a47f-db50cf1a521b",
+      "sh_name": "Ding Dong",
+      "job_title": "Web Developer",
+      "resume": "resume_4c4ffb7f-f3ed-4025-b7c3-d034c54ad370.pdf",
+      "resume_filename": "Resume-Sample-1-Software-Engineer.pdf",
+      "user_skills": [
+        "Web Developer"
+      ],
+      "skill_match": true,
+      "status": "pending",
+      "feedback": "",
+      "applied_at": "2026-04-27T10:17:37.444950"
+    },
+    "4c4ffb7f-f3ed-4025-b7c3-d034c54ad370_56bb60b6-f9ae-4d98-a47f-db50cf1a521b_Web Developer": "587198a2-5fc7-440c-89fd-05b6c8b1517d",
+    "4a044d23-4aca-4da8-b2ca-d05c70b5d99b": {
+      "id": "4a044d23-4aca-4da8-b2ca-d05c70b5d99b",
+      "app_key": "cd29539b-5bc5-4d71-9eff-35f3a009b68b_56bb60b6-f9ae-4d98-a47f-db50cf1a521b_Web Developer",
+      "user_id": "cd29539b-5bc5-4d71-9eff-35f3a009b68b",
+      "user_name": "qazi",
+      "sh_id": "56bb60b6-f9ae-4d98-a47f-db50cf1a521b",
+      "sh_name": "Ding Dong",
+      "job_title": "Web Developer",
+      "resume": "resume_cd29539b-5bc5-4d71-9eff-35f3a009b68b.pdf",
+      "resume_filename": "Kalpesh_Prithyani_-_resume.pdf",
+      "user_skills": [
+        "UI/UX Designer"
+      ],
+      "skill_match": false,
+      "status": "pending",
+      "feedback": "",
+      "applied_at": "2026-04-27T10:20:48.567496"
+    },
+    "cd29539b-5bc5-4d71-9eff-35f3a009b68b_56bb60b6-f9ae-4d98-a47f-db50cf1a521b_Web Developer": "4a044d23-4aca-4da8-b2ca-d05c70b5d99b",
+    "b4821e62-11d8-4e95-93e3-d50d77e315ed": {
+      "id": "b4821e62-11d8-4e95-93e3-d50d77e315ed",
+      "app_key": "b30776b0-6649-45b3-8037-47a297c81e7f_56bb60b6-f9ae-4d98-a47f-db50cf1a521b_Web Developer",
+      "user_id": "b30776b0-6649-45b3-8037-47a297c81e7f",
+      "user_name": "ahad",
+      "sh_id": "56bb60b6-f9ae-4d98-a47f-db50cf1a521b",
+      "sh_name": "Ding Dong",
+      "job_title": "Web Developer",
+      "resume": "resume_b30776b0-6649-45b3-8037-47a297c81e7f.pdf",
+      "resume_filename": "sample_resume_information_systems.pdf",
+      "user_skills": [
+        "Database Administrator"
+      ],
+      "skill_match": false,
+      "status": "pending",
+      "feedback": "",
+      "applied_at": "2026-04-27T10:25:47.025770"
+    },
+    "b30776b0-6649-45b3-8037-47a297c81e7f_56bb60b6-f9ae-4d98-a47f-db50cf1a521b_Web Developer": "b4821e62-11d8-4e95-93e3-d50d77e315ed",
+    "9a6ffb53-ae98-4c90-aad4-220e45f581cc": {
+      "id": "9a6ffb53-ae98-4c90-aad4-220e45f581cc",
+      "app_key": "b30776b0-6649-45b3-8037-47a297c81e7f_0f45d6aa-d226-4109-939f-1a5793381972_UI/UX Designer",
+      "user_id": "b30776b0-6649-45b3-8037-47a297c81e7f",
+      "user_name": "ahad",
+      "sh_id": "0f45d6aa-d226-4109-939f-1a5793381972",
+      "sh_name": "shaher house",
+      "job_title": "UI/UX Designer",
+      "resume": "resume_b30776b0-6649-45b3-8037-47a297c81e7f.pdf",
+      "resume_filename": "sample_resume_information_systems.pdf",
+      "user_skills": [
+        "Database Administrator"
+      ],
+      "skill_match": false,
+      "status": "pending",
+      "feedback": "",
+      "applied_at": "2026-04-27T10:30:13.924799"
+    },
+    "b30776b0-6649-45b3-8037-47a297c81e7f_0f45d6aa-d226-4109-939f-1a5793381972_UI/UX Designer": "9a6ffb53-ae98-4c90-aad4-220e45f581cc",
+    "12d660e1-2be0-4d4c-9b2e-1222bdde3a8b": {
+      "id": "12d660e1-2be0-4d4c-9b2e-1222bdde3a8b",
+      "app_key": "cd29539b-5bc5-4d71-9eff-35f3a009b68b_0f45d6aa-d226-4109-939f-1a5793381972_UI/UX Designer",
+      "user_id": "cd29539b-5bc5-4d71-9eff-35f3a009b68b",
+      "user_name": "qazi",
+      "sh_id": "0f45d6aa-d226-4109-939f-1a5793381972",
+      "sh_name": "shaher house",
+      "job_title": "UI/UX Designer",
+      "resume": "resume_cd29539b-5bc5-4d71-9eff-35f3a009b68b.pdf",
+      "resume_filename": "Kalpesh_Prithyani_-_resume.pdf",
+      "user_skills": [
+        "UI/UX Designer"
+      ],
+      "skill_match": true,
+      "status": "pending",
+      "feedback": "",
+      "applied_at": "2026-04-27T10:32:34.788791"
+    },
+    "cd29539b-5bc5-4d71-9eff-35f3a009b68b_0f45d6aa-d226-4109-939f-1a5793381972_UI/UX Designer": "12d660e1-2be0-4d4c-9b2e-1222bdde3a8b"
+  },
+  "jobs": {}
+}

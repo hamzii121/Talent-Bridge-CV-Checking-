@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TalentBridge — Connect. Hire. Grow.</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Talent<span>Bridge</span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" id="dashLink" style="display:none" onclick="showPage('dashboard')">Dashboard</a>
+    <button class="btn-outline" id="loginBtn" onclick="showPage('login')">Login</button>
+    <button class="btn-primary" id="registerBtn" onclick="showPage('register')">Register</button>
+    <button class="btn-outline" id="logoutBtn" style="display:none" onclick="doLogout()">Logout</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     PAGE: HOME
+═══════════════════════════════════════ -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="badge">🚀 Pakistan's #1 Tech Talent Platform</div>
+      <h1>Where <span class="accent">Talent</span> Meets<br>Opportunity</h1>
+      <p>Smart resume filtering ensures Software Houses only see the candidates they actually need. No noise. Just the right match.</p>
+      <div class="hero-btns">
+        <button class="btn-primary large" onclick="showPage('register')">Get Started Free</button>
+        <button class="btn-ghost large" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">How It Works</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">500+</span><span>Companies</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">12K+</span><span>Talent Pool</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">98%</span><span>Match Rate</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="card-float card1">
+        <div class="cf-icon">💼</div>
+        <div class="cf-text"><b>New Job Posted</b><br>Web Developer · NETSOL</div>
+      </div>
+      <div class="card-float card2">
+        <div class="cf-icon">✅</div>
+        <div class="cf-text"><b>Interview Invited!</b><br>Ali Ahmed → Systems Ltd</div>
+      </div>
+      <div class="card-float card3">
+        <div class="cf-icon">🎯</div>
+        <div class="cf-text"><b>Smart Match</b><br>3 resumes filtered</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="how-section">
+    <h2>How <span class="accent">TalentBridge</span> Works</h2>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-num">01</div>
+        <h3>Create Your Profile</h3>
+        <p>Register as a Job Seeker or Software House. Fill in your details and expertise areas.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">02</div>
+        <h3>Upload Resume / Post Jobs</h3>
+        <p>Users upload their PDF resume with skills. Companies list the roles they're hiring for.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">03</div>
+        <h3>Smart Filtering</h3>
+        <p>Our system auto-filters: only matching resumes reach the company. Zero irrelevant noise.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">04</div>
+        <h3>Feedback & Interview</h3>
+        <p>Companies review and give direct feedback — shortlisted or invited for interview.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Ready to find your perfect match?</h2>
+    <div class="cta-btns">
+      <button class="btn-primary large" onclick="showPage('register')">Join as Talent →</button>
+      <button class="btn-outline large" onclick="showPage('register')">Register Company →</button>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE: LOGIN
+═══════════════════════════════════════ -->
+<div id="page-login" class="page">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-logo">TB</div>
+        <h2>Welcome Back</h2>
+        <p>Login to your TalentBridge account</p>
+      </div>
+      <div id="loginError" class="alert alert-error" style="display:none"></div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••">
+      </div>
+      <button class="btn-primary full" onclick="doLogin()">Login →</button>
+      <p class="auth-switch">Don't have an account? <a href="#" onclick="showPage('register')">Register here</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE: REGISTER
+═══════════════════════════════════════ -->
+<div id="page-register" class="page">
+  <div class="auth-container">
+    <div class="auth-card wide">
+      <div class="auth-header">
+        <div class="auth-logo">TB</div>
+        <h2>Create Account</h2>
+        <p>Join TalentBridge today</p>
+      </div>
+      <div class="role-selector">
+        <div class="role-btn active" id="roleUser" onclick="selectRole('user')">
+          <span class="role-icon">👤</span>
+          <span>Job Seeker</span>
+        </div>
+        <div class="role-btn" id="roleSH" onclick="selectRole('software_house')">
+          <span class="role-icon">🏢</span>
+          <span>Software House</span>
+        </div>
+      </div>
+      <div id="registerError" class="alert alert-error" style="display:none"></div>
+      <div id="registerSuccess" class="alert alert-success" style="display:none"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label id="nameLabel">Full Name</label>
+          <input type="text" id="regName" placeholder="e.g. Ali Ahmed">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="regEmail" placeholder="you@example.com">
+        </div>
+      </div>
+      <div class="form-group" id="skillsGroup">
+        <label>Your Skills (select all that apply)</label>
+        <div class="skills-grid" id="skillsGrid">
+          <label class="skill-chip"><input type="checkbox" value="Web Developer"> Web Developer</label>
+          <label class="skill-chip"><input type="checkbox" value="Software Engineer"> Software Engineer</label>
+          <label class="skill-chip"><input type="checkbox" value="Data Scientist"> Data Scientist</label>
+          <label class="skill-chip"><input type="checkbox" value="Mobile Developer"> Mobile Developer</label>
+          <label class="skill-chip"><input type="checkbox" value="UI/UX Designer"> UI/UX Designer</label>
+          <label class="skill-chip"><input type="checkbox" value="DevOps Engineer"> DevOps Engineer</label>
+          <label class="skill-chip"><input type="checkbox" value="QA Engineer"> QA Engineer</label>
+          <label class="skill-chip"><input type="checkbox" value="AI/ML Engineer"> AI/ML Engineer</label>
+          <label class="skill-chip"><input type="checkbox" value="Cybersecurity"> Cybersecurity</label>
+          <label class="skill-chip"><input type="checkbox" value="Backend Developer"> Backend Developer</label>
+          <label class="skill-chip"><input type="checkbox" value="Frontend Developer"> Frontend Developer</label>
+          <label class="skill-chip"><input type="checkbox" value="Database Administrator"> Database Admin</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="regPassword" placeholder="Min 6 characters">
+      </div>
+      <button class="btn-primary full" onclick="doRegister()">Create Account →</button>
+      <p class="auth-switch">Already have an account? <a href="#" onclick="showPage('login')">Login here</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE: USER DASHBOARD
+═══════════════════════════════════════ -->
+<div id="page-dashboard" class="page">
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="userSidebar">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebarAvatar">A</div>
+        <div class="sidebar-info">
+          <div class="sidebar-name" id="sidebarName">User</div>
+          <div class="sidebar-role">Job Seeker</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" onclick="switchTab('myProfile', this)"><span>👤</span> My Profile</a>
+        <a href="#" class="nav-item" onclick="switchTab('myResume', this)"><span>📄</span> My Resume</a>
+        <a href="#" class="nav-item" onclick="switchTab('companies', this)"><span>🏢</span> Browse Companies</a>
+        <a href="#" class="nav-item" onclick="switchTab('myApplications', this)"><span>📋</span> My Applications</a>
+      </nav>
+    </aside>
+
+    <!-- Software House Sidebar -->
+    <aside class="sidebar" id="shSidebar" style="display:none">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="shSidebarAvatar">S</div>
+        <div class="sidebar-info">
+          <div class="sidebar-name" id="shSidebarName">Company</div>
+          <div class="sidebar-role">Software House</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" onclick="switchTab('shProfile', this)"><span>🏢</span> Company Profile</a>
+        <a href="#" class="nav-item" onclick="switchTab('shJobs', this)"><span>💼</span> Manage Jobs</a>
+        <a href="#" class="nav-item" onclick="switchTab('shResumes', this)"><span>📥</span> Received Resumes</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dash-main">
+      <!-- ── USER TABS ── -->
+      <div id="tab-myProfile" class="tab-content active">
+        <div class="tab-header">
+          <h2>My Profile</h2>
+          <button class="btn-primary" onclick="saveUserProfile()">Save Changes</button>
+        </div>
+        <div class="profile-card">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="uName" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label>Your Skills</label>
+            <div class="skills-grid" id="profileSkillsGrid">
+              <label class="skill-chip"><input type="checkbox" value="Web Developer"> Web Developer</label>
+              <label class="skill-chip"><input type="checkbox" value="Software Engineer"> Software Engineer</label>
+              <label class="skill-chip"><input type="checkbox" value="Data Scientist"> Data Scientist</label>
+              <label class="skill-chip"><input type="checkbox" value="Mobile Developer"> Mobile Developer</label>
+              <label class="skill-chip"><input type="checkbox" value="UI/UX Designer"> UI/UX Designer</label>
+              <label class="skill-chip"><input type="checkbox" value="DevOps Engineer"> DevOps Engineer</label>
+              <label class="skill-chip"><input type="checkbox" value="QA Engineer"> QA Engineer</label>
+              <label class="skill-chip"><input type="checkbox" value="AI/ML Engineer"> AI/ML Engineer</label>
+              <label class="skill-chip"><input type="checkbox" value="Cybersecurity"> Cybersecurity</label>
+              <label class="skill-chip"><input type="checkbox" value="Backend Developer"> Backend Developer</label>
+              <label class="skill-chip"><input type="checkbox" value="Frontend Developer"> Frontend Developer</label>
+              <label class="skill-chip"><input type="checkbox" value="Database Administrator"> Database Admin</label>
+            </div>
+          </div>
+          <div id="profileMsg" class="alert" style="display:none"></div>
+        </div>
+      </div>
+
+      <div id="tab-myResume" class="tab-content">
+        <div class="tab-header"><h2>My Resume</h2></div>
+        <div class="resume-card">
+          <div class="resume-upload-zone" id="resumeZone">
+            <div class="upload-icon">📄</div>
+            <h3>Upload Your Resume</h3>
+            <p>PDF format only · Max 5MB</p>
+            <label class="btn-primary" style="cursor:pointer">
+              Choose File <input type="file" id="resumeFile" accept=".pdf" style="display:none" onchange="uploadResume()">
+            </label>
+          </div>
+          <div id="resumeStatus" class="resume-status" style="display:none">
+            <div class="resume-info">
+              <span class="resume-icon">📄</span>
+              <div>
+                <div class="resume-name" id="resumeName">resume.pdf</div>
+                <div class="resume-hint">Your resume is uploaded and ready</div>
+              </div>
+            </div>
+            <div class="resume-actions">
+              <a id="resumeViewLink" href="#" target="_blank" class="btn-outline">View PDF</a>
+              <label class="btn-ghost" style="cursor:pointer">Replace <input type="file" id="resumeFileReplace" accept=".pdf" style="display:none" onchange="uploadResume()"></label>
+            </div>
+          </div>
+          <div id="resumeMsg" class="alert" style="display:none;margin-top:16px"></div>
+        </div>
+      </div>
+
+      <div id="tab-companies" class="tab-content">
+        <div class="tab-header">
+          <h2>Browse Software Houses</h2>
+          <input type="text" id="companySearch" placeholder="🔍 Search companies..." oninput="filterCompanies()" class="search-input">
+        </div>
+        <div id="companiesList" class="companies-grid"></div>
+      </div>
+
+      <div id="tab-myApplications" class="tab-content">
+        <div class="tab-header"><h2>My Applications</h2></div>
+        <div id="applicationsList"></div>
+      </div>
+
+      <!-- ── SH TABS ── -->
+      <div id="tab-shProfile" class="tab-content">
+        <div class="tab-header">
+          <h2>Company Profile</h2>
+          <button class="btn-primary" onclick="saveSHProfile()">Save Changes</button>
+        </div>
+        <div class="profile-card">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Company Name</label>
+              <input type="text" id="shName" placeholder="e.g. NETSOL Technologies">
+            </div>
+            <div class="form-group">
+              <label>Founded Year</label>
+              <input type="text" id="shFounded" placeholder="e.g. 2005">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Company Description</label>
+            <textarea id="shDesc" rows="3" placeholder="Brief description of your company..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Number of Employees</label>
+              <input type="text" id="shEmployees" placeholder="e.g. 200-500">
+            </div>
+            <div class="form-group">
+              <label>Location</label>
+              <input type="text" id="shLocation" placeholder="e.g. Lahore, Pakistan">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Contact Info</label>
+              <input type="text" id="shContact" placeholder="Phone / email">
+            </div>
+            <div class="form-group">
+              <label>Website</label>
+              <input type="text" id="shWebsite" placeholder="https://yourcompany.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Areas of Expertise</label>
+            <div class="skills-grid">
+              <label class="skill-chip"><input type="checkbox" value="Web Development"> Web Development</label>
+              <label class="skill-chip"><input type="checkbox" value="Mobile Development"> Mobile Dev</label>
+              <label class="skill-chip"><input type="checkbox" value="AI/ML"> AI/ML</label>
+              <label class="skill-chip"><input type="checkbox" value="Data Science"> Data Science</label>
+              <label class="skill-chip"><input type="checkbox" value="Cloud Services"> Cloud Services</label>
+              <label class="skill-chip"><input type="checkbox" value="Cybersecurity"> Cybersecurity</label>
+              <label class="skill-chip"><input type="checkbox" value="ERP Systems"> ERP Systems</label>
+              <label class="skill-chip"><input type="checkbox" value="UI/UX Design"> UI/UX Design</label>
+            </div>
+          </div>
+          <div id="shProfileMsg" class="alert" style="display:none"></div>
+        </div>
+      </div>
+
+      <div id="tab-shJobs" class="tab-content">
+        <div class="tab-header">
+          <h2>Manage Job Openings</h2>
+          <button class="btn-primary" onclick="showAddJobForm()">+ Post New Job</button>
+        </div>
+        <div id="addJobForm" class="job-form" style="display:none">
+          <h3>Post a New Job</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Job Title</label>
+              <select id="jobTitle">
+                <option>Web Developer</option>
+                <option>Software Engineer</option>
+                <option>Data Scientist</option>
+                <option>Mobile Developer</option>
+                <option>UI/UX Designer</option>
+                <option>DevOps Engineer</option>
+                <option>QA Engineer</option>
+                <option>AI/ML Engineer</option>
+                <option>Cybersecurity Expert</option>
+                <option>Backend Developer</option>
+                <option>Frontend Developer</option>
+                <option>Database Administrator</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Job Type</label>
+              <select id="jobType">
+                <option>Full-time</option>
+                <option>Part-time</option>
+                <option>Contract</option>
+                <option>Remote</option>
+                <option>Internship</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Job Description</label>
+            <textarea id="jobDesc" rows="3" placeholder="Describe the role..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Requirements</label>
+            <textarea id="jobReq" rows="2" placeholder="Skills & experience needed..."></textarea>
+          </div>
+          <div class="form-row">
+            <button class="btn-primary" onclick="postJob()">Post Job</button>
+            <button class="btn-ghost" onclick="document.getElementById('addJobForm').style.display='none'">Cancel</button>
+          </div>
+          <div id="jobMsg" class="alert" style="display:none;margin-top:8px"></div>
+        </div>
+        <div id="jobsList" class="jobs-list"></div>
+      </div>
+
+      <div id="tab-shResumes" class="tab-content">
+        <div class="tab-header"><h2>Received Resumes <span class="badge-count" id="resumeCount">0</span></h2></div>
+        <p class="tab-desc">Only resumes matching your posted job roles are shown here.</p>
+        <div id="resumesList"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- MODAL: Company Details + Apply -->
+<div id="companyModal" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeCompanyModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- MODAL: Resume Feedback -->
+<div id="feedbackModal" class="modal-overlay" onclick="closeFeedbackModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('feedbackModal').style.display='none'">✕</button>
+    <div id="feedbackContent"></div>
+  </div>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
